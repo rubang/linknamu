@@ -1,10 +1,36 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), "Apple SD Gothic Neo", "Malgun Gothic",
-    system-ui, sans-serif;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system,
+    BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui,
+    sans-serif;
+
+  /* 따뜻한 갈색 계열 글자색과 살구색 포인트 */
+  --color-ink: #3b2e27;
+  --color-ink-muted: #8a7568;
+  --color-apricot: #e48c62;
 }
 
 body {
-  @apply bg-stone-100 font-sans text-stone-900;
+  @apply font-sans text-ink;
+  letter-spacing: -0.01em;
+  background-color: #fdf6ec;
+}
+
+/*
+ * 배경: 크림 → 연한 살구 그라데이션 위에 부드러운 빛 번짐을 겹친다.
+ * 화면에 고정된 레이어로 두어 iOS에서도 스크롤 시 끊기지 않게 한다.
+ * 빛 번짐이 있어야 유리 카드(backdrop-blur)의 질감이 살아난다.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 60% at 50% -10%, #fffaf3 0%, transparent 65%),
+    radial-gradient(60% 45% at 100% 40%, #fbd3bd8c 0%, transparent 75%),
+    radial-gradient(80% 55% at 0% 100%, #f9c9ad80 0%, transparent 75%),
+    linear-gradient(170deg, #fdf6ec 0%, #fcebdc 55%, #f9dccb 100%);
 }
